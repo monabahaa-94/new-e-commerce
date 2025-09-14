@@ -4,12 +4,9 @@ import {
   provideBrowserGlobalErrorListeners,
   provideZoneChangeDetection,
 } from '@angular/core';
-import {
-  provideRouter,
-  withInMemoryScrolling,
-  withViewTransitions,
-} from '@angular/router';
-import { CookieService } from 'ngx-cookie-service';
+import { provideRouter } from '@angular/router';
+import { provideAnimations } from '@angular/platform-browser/animations';
+
 import { routes } from './app.routes';
 import {
   provideClientHydration,
@@ -20,22 +17,18 @@ import {
   withFetch,
   withInterceptors,
 } from '@angular/common/http';
-import { provideAnimations } from '@angular/platform-browser/animations';
+import { CookieService } from 'ngx-cookie-service';
 import { provideToastr } from 'ngx-toastr';
-import { NgxSpinnerModule } from 'ngx-spinner';
-import { LocationStrategy, HashLocationStrategy } from '@angular/common';
-import { errorInterceptor } from './core/interceptor/error-interceptor';
 import { headersInterceptor } from './core/interceptor/headers-interceptor';
+import { errorInterceptor } from './core/interceptor/error-interceptor';
+import { NgxSpinnerModule } from 'ngx-spinner';
 import { loadingInterceptor } from './core/interceptor/loading-interceptor';
+import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideRouter(
-      routes,
-      withInMemoryScrolling({ scrollPositionRestoration: 'top' }),
-      withViewTransitions()
-    ),
+    provideRouter(routes),
     provideClientHydration(withEventReplay()),
     provideHttpClient(
       withFetch(),
@@ -46,8 +39,8 @@ export const appConfig: ApplicationConfig = {
       ])
     ),
     provideAnimations(),
-    provideToastr(),
     importProvidersFrom(CookieService, NgxSpinnerModule),
+    provideToastr(),
     { provide: LocationStrategy, useClass: HashLocationStrategy },
   ],
 };
