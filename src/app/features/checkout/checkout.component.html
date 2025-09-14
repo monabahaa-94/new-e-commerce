@@ -1,0 +1,33 @@
+<section class="bg-green-300 p-10 my-14 md:w-1/2 mx-auto shadow">
+  <h1 class="text-center text-4xl my-3">CheckOut</h1>
+  <form [formGroup]="checkoutform">
+    <app-input
+      [elementtype]="'text'"
+      [control]="checkoutform.get('shippingAddress')?.get('details')"
+      [idinput]="'details'"
+      [labelinput]="'Details'"
+    ></app-input>
+    <app-input
+      [elementtype]="'input'"
+      [control]="checkoutform.get('shippingAddress')?.get('phone')"
+      [idinput]="'phone'"
+      [labelinput]="'Phone'"
+      [typeinput]="'tel'"
+    ></app-input>
+    <app-input
+      [elementtype]="'input'"
+      [control]="checkoutform.get('shippingAddress')?.get('city')"
+      [idinput]="'city'"
+      [labelinput]="'City'"
+      [typeinput]="'text'"
+    ></app-input>
+    <div class="flex items-center space-x-10">
+      <button type="button" (click)="submitvisaform()" class="btn">
+        payment by visa
+      </button>
+      <button type="button" (click)="submitcashform()" class="btn">
+        payment by cash
+      </button>
+    </div>
+  </form>
+</section>

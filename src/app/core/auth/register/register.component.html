@@ -1,0 +1,42 @@
+<section class="p-4 my-5 bg-sky-100 md:w-1/2 mx-auto">
+  <h1 class="text-5xl text-center mb-4">Register Now</h1>
+  <form [formGroup]="registerform" (ngSubmit)="submitform()">
+    <app-input
+      [control]="registerform.get('name')"
+      [typeinput]="'text'"
+      [idinput]="'name'"
+      [labelinput]="'Name'"
+    ></app-input>
+    <app-input
+      [control]="registerform.get('email')"
+      [typeinput]="'email'"
+      [idinput]="'email'"
+      [labelinput]="'Email'"
+    ></app-input>
+    <app-input
+      [control]="registerform.get('password')"
+      [idinput]="'password'"
+      [labelinput]="'Password'"
+    ></app-input>
+    <app-input
+      [control]="registerform.get('rePassword')"
+      [idinput]="'repassword'"
+      [labelinput]="'RePassword'"
+    ></app-input>
+    <app-input
+      [control]="registerform.get('phone')"
+      [typeinput]="'tel'"
+      [idinput]="'phone'"
+      [labelinput]="'Phone'"
+    ></app-input>
+
+    <button type="submit" class="btn">
+      Register@if(isloading){
+      <span><i class="fa-solid fa-gear animate-spin"></i></span>
+      }
+    </button>
+    @if(msg){
+    <p class="p-2 text-center bg-red-900 text-red-500">{{ msg }}</p>
+    }
+  </form>
+</section>

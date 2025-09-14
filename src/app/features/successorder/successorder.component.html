@@ -1,0 +1,60 @@
+<!-- <section class="container mx-auto p-2 my-4 bg-green-300 capitalize">
+  <h1 class="text-4xl text-center mb-4">order set successfully</h1>
+  <hr />
+
+  @for (item of orderdata.data.cartItems; track orderdata.data._id) {
+  <div>
+    <span>count:{{ item.count }}</span>
+    <span>price:{{ item.price | currency : "EGP" }}</span>
+  </div>
+
+  }
+  <div class="text-center">
+    <h2>taxPrice:{{ orderdata.data.taxPrice | currency : "EGP" }}</h2>
+    <h2>shippingPrice:{{ orderdata.data.shippingPrice | currency : "EGP" }}</h2>
+    <h2>
+      totalOrderPrice:{{ orderdata.data.totalOrderPrice | currency : "EGP" }}
+    </h2>
+    <h2>paymentMethodType:{{ orderdata.data.paymentMethodType }}</h2>
+  </div>
+</section> -->
+
+<section class="container mx-auto p-2 my-4 bg-green-300 capitalize">
+  <h1 class="text-4xl text-center mb-4">order set successfully</h1>
+
+  <hr />
+
+  @for (item of allorders; track item._id) {
+  <h2 class="text-4xl text-center mb-4 capitalize">
+    you choose payment Method in cash
+  </h2>
+
+  <div class="bg-white p-2 rounded my-2 grid sm:grid-cols-12">
+    @for (cartitem of item.cartItems; track cartitem._id) {
+    <div class="col-span-1 my-2">
+      <img [src]="cartitem.product.imageCover" class="w-full" [alt]="" />
+    </div>
+    <div class="col-span-11 flex items-center justify-between">
+      <div>
+        <h3>{{ cartitem.product.title }}</h3>
+        <div class="flex items-center space-x-6 my-3">
+          <div
+            class="bg-gray-200 border rounded-lg flex items-center space-x-10 py-1 px-2"
+          >
+            <span>count:{{ cartitem.count }}</span>
+            <span>price:{{ cartitem.price | currency }}</span>
+          </div>
+        </div>
+      </div>
+      <span>{{ cartitem.price * cartitem.count | currency : "EGP" }}</span>
+    </div>
+
+    }
+  </div>
+  <div class="text-center text-green-300 bg-black mx-auto md:w-1/2">
+    <h2 class="text-2xl">Order Summary</h2>
+    <span>{{ item.totalOrderPrice | currency : "EGP" }}</span>
+  </div>
+
+  }
+</section>

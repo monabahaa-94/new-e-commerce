@@ -1,0 +1,19 @@
+<section class="py-14">
+  <div class="container mx-auto">
+    <h2 class="text-4xl mb-4">populer categories</h2>
+    <owl-carousel-o [options]="categoryOptions">
+      @for (category of categorieslist; track category._id) {
+      <ng-template carouselSlide [id]="category._id">
+        <div class="bg-blue-100 p-2">
+          <img
+            [src]="category.image"
+            class="w-full h-[250px]"
+            [alt]="category.name"
+          />
+          <h3>{{ category.name }}</h3>
+        </div>
+      </ng-template>
+      }
+    </owl-carousel-o>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+<section class="p-4 my-5 bg-sky-100 md:w-1/2 mx-auto">
+  <h1 class="text-5xl text-center mb-4">Login Now</h1>
+  <form [formGroup]="loginform" (ngSubmit)="submitform()">
+    <app-input
+      [control]="loginform.get('email')"
+      [typeinput]="'email'"
+      [idinput]="'email'"
+      [labelinput]="'Email'"
+    ></app-input>
+    <app-input
+      [control]="loginform.get('password')"
+      [idinput]="'password'"
+      [labelinput]="'Password'"
+    ></app-input>
+    <div class="text-center my-3">
+      <a routerLink="/forgetpassword" class="text-sky-600 cursor-pointer"
+        >Forget My Password</a
+      >
+    </div>
+
+    <button type="submit" class="btn">
+      login @if(isloading){
+      <span><i class="fa-solid fa-gear animate-spin"></i></span>
+      }
+    </button>
+    @if(msg){
+    <p class="p-2 text-center bg-red-900 text-red-500">{{ msg }}</p>
+    }
+  </form>
+</section>

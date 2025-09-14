@@ -1,0 +1,70 @@
+<div class="relative my-3">
+  @if(elementtype==='input'){
+  <input
+    [class]="{
+      'border-red-700 ': control?.invalid && control?.touched,
+      'border-fuchsia-700': control?.valid
+    }"
+    [formControl]="control"
+    [type]="typeinput || (flag ? 'password' : 'repassword')"
+    [id]="idinput"
+    class="block px-2.5 pb-2.5 pt-4 w-full text-sm text-blue-950 bg-white rounded-lg border-1 border-blue-950 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+    placeholder=" "
+  />
+  } @else if (elementtype==='text') {
+  <textarea
+    [class]="{
+      'border-red-700 ': control?.invalid && control?.touched,
+      'border-fuchsia-700': control?.valid
+    }"
+    [formControl]="control"
+    [id]="idinput"
+    class="block px-2.5 pb-2.5 pt-4 w-full text-sm text-blue-950 bg-white rounded-lg border-1 border-blue-950 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+    placeholder=" "
+  ></textarea>
+  }
+
+  <label
+    [class]="{
+      'text-red-700': control?.invalid && control?.touched,
+      'text-fuchsia-700': control?.valid
+    }"
+    [for]="idinput"
+    class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-white dark:bg-gray-900 px-2 peer-focus:px-2 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1"
+    >{{ labelinput }}</label
+  >
+  @if(idinput==="password"||idinput==="repassword"){
+  <span
+    (click)="flag = !flag"
+    class="absolute -translate-y-1/2 end-4 top-1/2 cursor-pointer"
+    >@if(flag){
+    <i class="fa-solid fa-eye"></i>
+    } @else {
+    <i class="fa-solid fa-eye-slash"></i>
+    }
+  </span>
+  } @if(control?.errors && control?.touched){
+  <div
+    class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400"
+    role="alert"
+  >
+    <div>
+      <ul class="mt-1.5 list-disc list-inside">
+        @if(control?.hasError('required')){
+        <li>Input is required</li>
+        } @if(control?.hasError('minlength')){
+        <li>Input should be more than or equal 2 characters</li>
+        } @if(control?.hasError('maxlength')){
+        <li>Input should be less than or equal 20 characters</li>
+        } @if(control?.hasError('email')){
+        <li>Enter valid email</li>
+        } @if(control?.hasError('password')){
+        <li>Custom field should match the pattern</li>
+        } @if(control?.hasError('mismatch')){
+        <li>Password Confirmation Is Incorrect</li>
+        }
+      </ul>
+    </div>
+  </div>
+  }
+</div>

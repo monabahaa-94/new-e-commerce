@@ -1,0 +1,10 @@
+<section class="bg-gray-100 border py-5">
+  <div class="container mx-auto">
+    <h2 class="text-4xl text-gray-700 text-center">popular products</h2>
+    <div class="parent mt-4 grid md:grid-cols-6 gap-4">
+      @for (product of productlist.slice(0,12); track product._id) {
+      <app-card [product]="product"></app-card>
+      }
+    </div>
+  </div>
+</section>

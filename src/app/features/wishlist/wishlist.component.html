@@ -1,0 +1,29 @@
+<section class="bg-gray-200 p-4">
+  <div class="container mx-auto">
+    <h1 class="text-3xl text-center">My Wish-List</h1>
+    @for (item of mywishlist; track item.id) {
+    <div class="bg-blue-100 p-2 grid md:grid-cols-12 items-center">
+      <div class="col-span-3">
+        <img [src]="item.imageCover" class="w-full" [alt]="item.title" />
+      </div>
+      <div class="col-span-9 ms-4 flex items-center justify-between">
+        <div>
+          <h2>{{ item.title }}</h2>
+          <h2>{{ item.price | currency : "EGP" }}</h2>
+          <button
+            (click)="removeitemfromlistdata(item.id)"
+            class="cursor-pointer text-red-700"
+          >
+            <div><i class="fa-solid fa-trash"></i> Remove</div>
+          </button>
+        </div>
+        <div>
+          <button (click)="additemtocart(item.id)" class="btn">
+            Add to cart
+          </button>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</section>

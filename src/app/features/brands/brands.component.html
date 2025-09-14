@@ -1,0 +1,31 @@
+<section class="py-14">
+  <div class="container mx-auto">
+    <h2
+      appHighlight
+      class="text-4xl mb-4 text-center shadow shadow-blue-500 p-4"
+    >
+      Our Brands
+    </h2>
+    <div class="bg-blue-100 p-2 grid md:grid-cols-2 gap-4">
+      @for (item of brandslist | paginate: { id: 'foo', itemsPerPage: pageSize,
+      currentPage: p, totalItems: total }; track item._id) {
+      <div
+        class="bg-white p-2 transition-transform duration-300 hover:-translate-y-2 hover:shadow-lg hover:shadow-sky-300"
+        appPopup
+        [msg]="item.name"
+      >
+        <img [src]="item.image" class="w-full h-[250px]" [alt]="item.name" />
+        <h3>{{ item.name }}</h3>
+      </div>
+      }
+    </div>
+    <div class="flex justify-center my-7">
+      <pagination-controls
+        class="my-pagination"
+        id="foo"
+        (pageChange)="getallbrands($event)"
+      >
+      </pagination-controls>
+    </div>
+  </div>
+</section>
